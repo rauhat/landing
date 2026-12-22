@@ -20,6 +20,33 @@ body {
   overflow-x: hidden;
 }
 
+/* Возвращаем заголовкам и абзацам прежний вид (Bootstrap меняет их по умолчанию) */
+h1,
+h2,
+h3 {
+  font-weight: bold;
+  line-height: 1.6;
+}
+
+h1 {
+  margin: 0.67em 0;
+}
+
+h2 {
+  font-size: 1.5em;
+  margin: 0.83em 0;
+}
+
+h3 {
+  font-size: 1.17em;
+  margin: 1em 0;
+}
+
+p {
+  margin: 1em 0;
+}
+
+/* ---------- Шапка и меню ---------- */
 header {
   padding: 20px 50px;
   position: fixed;
@@ -30,12 +57,6 @@ header {
   background-color: rgba(41, 31, 114, 0.9);
 }
 
-nav {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
 .logo {
   font-size: 24px;
   font-weight: bold;
@@ -43,57 +64,63 @@ nav {
   cursor: pointer;
 }
 
-nav ul {
-  display: flex;
-  list-style-type: none;
-  margin: 0;
-  padding: 0;
+.logo:hover,
+.logo:focus {
+  color: var(--primary-color);
 }
 
-nav ul li {
+.nav-links .nav-item {
   margin: 0 15px;
 }
 
-nav ul li a {
+.navbar .navbar-nav .nav-link {
   color: var(--text-color);
-  text-decoration: none;
   font-size: 14px;
+  padding: 0;
   transition: color 0.3s ease;
 }
 
-nav ul li a:hover {
+.navbar .navbar-nav .nav-link:hover,
+.navbar .navbar-nav .nav-link:focus {
   color: var(--primary-color);
+}
+
+.navbar-toggler {
+  border: none;
+}
+
+.navbar-toggler:focus {
+  box-shadow: none;
+}
+
+/* ---------- Кнопки (Bootstrap .btn в прежнем стиле) ---------- */
+.cta-button,
+.view-works,
+.submit-button {
+  --bs-btn-color: var(--primary-color);
+  --bs-btn-bg: transparent;
+  --bs-btn-border-color: var(--primary-color);
+  --bs-btn-hover-color: var(--text-color);
+  --bs-btn-hover-bg: var(--primary-color);
+  --bs-btn-hover-border-color: var(--primary-color);
+  --bs-btn-active-color: var(--text-color);
+  --bs-btn-active-bg: var(--primary-color);
+  --bs-btn-active-border-color: var(--primary-color);
+  --bs-btn-padding-x: 20px;
+  --bs-btn-padding-y: 10px;
+  --bs-btn-font-size: 14px;
+  --bs-btn-line-height: normal;
+  --bs-btn-border-radius: 0;
+  --bs-btn-focus-box-shadow: 0 0 0 0.2rem rgba(133, 152, 238, 0.35);
+  transition: all 0.3s ease;
 }
 
 .cta-button {
   margin-right: 5%;
 }
 
-.cta-button,
-.view-works,
-.download-cv,
-.submit-button {
-  background-color: transparent;
-  border: 1px solid var(--primary-color);
-  color: var(--primary-color);
-  padding: 10px 20px;
-  cursor: pointer;
-  transition: all 0.3s ease;
-  font-size: 14px;
-}
-
-.cta-button:hover,
-.view-works:hover,
-.download-cv:hover,
-.submit-button:hover {
-  background-color: var(--primary-color);
-  color: var(--text-color);
-}
-
+/* ---------- Главный экран ---------- */
 #home {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
   padding: 150px 50px 50px;
   min-height: 100vh;
 }
@@ -155,14 +182,12 @@ section {
   padding: 80px 50px;
 }
 
+/* ---------- Обо мне ---------- */
 #about .about-content {
-  display: flex;
-  justify-content: space-between;
   align-items: flex-start;
 }
 
 .about-text {
-  flex: 1;
   padding-right: 50px;
 }
 
@@ -172,7 +197,6 @@ section {
 }
 
 .skills {
-  flex: 1;
   padding-left: 50px;
   border-left: 1px solid var(--primary-color);
 }
@@ -196,12 +220,12 @@ section {
   color: var(--primary-color);
 }
 
+/* ---------- Сетки достижений и проектов (Bootstrap row/col) ---------- */
 .achievement-grid,
 .service-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 30px;
-  margin-top: 30px;
+  --bs-gutter-x: 30px;
+  --bs-gutter-y: 30px;
+  margin-top: 0;
 }
 
 .achievement-item,
@@ -217,6 +241,13 @@ section {
   background-color: rgba(230, 126, 34, 0.1);
 }
 
+.service-item img {
+  max-width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+/* ---------- Образование ---------- */
 .education-timeline {
   margin-top: 30px;
 }
@@ -239,6 +270,7 @@ section {
   top: 5px;
 }
 
+/* ---------- Контакты ---------- */
 .contact-form {
   display: flex;
   flex-direction: column;
@@ -246,24 +278,30 @@ section {
   margin: 0 auto;
 }
 
-.contact-form input,
-.contact-form textarea {
+.contact-form .form-control {
   margin-bottom: 20px;
   padding: 10px;
   border: 1px solid var(--primary-color);
+  border-radius: 0;
   background-color: transparent;
   color: var(--text-color);
 }
 
+.contact-form .form-control::placeholder {
+  color: var(--secondary-text-color);
+}
+
+.contact-form .form-control:focus {
+  background-color: transparent;
+  color: var(--text-color);
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 0.2rem rgba(133, 152, 238, 0.25);
+}
+
+/* ---------- Подвал ---------- */
 footer {
   background-color: rgba(44, 30, 48, 0.9);
   padding: 20px 50px;
-}
-
-.footer-content {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
 }
 
 .social-links a {
@@ -276,82 +314,27 @@ footer {
   color: #666060;
 }
 
-.burger-menu {
-  display: none;
-  cursor: pointer;
-}
-
-.burger-menu .bar {
-  width: 25px;
-  height: 3px;
-  background-color: var(--text-color);
-  margin: 5px;
-  margin-right: 40px;
-  transition: all 0.3s ease;
-}
-
-@media (min-width: 769px) {
-  .nav-links {
-    display: flex !important;
-  }
-}
-
-@media (max-width: 768px) {
+/* ---------- Мобильная версия (как брейкпоинт md в Bootstrap) ---------- */
+@media (max-width: 767.98px) {
   header {
     padding: 20px;
   }
 
-  .burger-menu {
-    display: block;
-    z-index: 1001;
-  }
-
   .nav-links {
-    position: absolute;
-    right: 0;
-    top: 100%;
-    background-color: rgba(41, 31, 114, 0.95);
-    display: none;
-    flex-direction: column;
-    width: 100%;
-    padding: 20px 0;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-  }
-
-  .nav-links li {
-    margin: 10px 0;
     text-align: center;
+    padding: 20px 0;
   }
 
-  .nav-links li a {
+  .nav-links .nav-item {
+    margin: 10px 0;
+  }
+
+  .navbar .navbar-nav .nav-link {
     font-size: 16px;
-    display: block;
     padding: 10px;
   }
 
-  .nav-active {
-    display: flex;
-  }
-
-  .toggle .bar:nth-child(1) {
-    transform: rotate(-45deg) translate(-5px, 6px);
-  }
-
-  .toggle .bar:nth-child(2) {
-    opacity: 0;
-  }
-
-  .toggle .bar:nth-child(3) {
-    transform: rotate(45deg) translate(-5px, -6px);
-  }
-
-  .cta-button {
-    display: none;
-  }
-
   #home {
-    flex-direction: column;
-    text-align: center;
     padding: 120px 20px 50px;
   }
 
@@ -374,30 +357,18 @@ footer {
     width: 320px;
   }
 
-  #about .about-content {
-    flex-direction: column;
-  }
-
   .about-text,
   .skills {
     padding: 0;
     border: none;
   }
+
   .skill-bar {
     position: absolute;
-  }
-  .achievement-grid,
-  .service-grid {
-    grid-template-columns: 1fr;
   }
 
   section {
     padding: 50px 20px;
-  }
-
-  .footer-content {
-    flex-direction: column;
-    text-align: center;
   }
 
   .social-links {
